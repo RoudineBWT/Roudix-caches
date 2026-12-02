@@ -8,6 +8,7 @@ This repo contains a Nix flake (`flake.nix` / `flake.lock`) and package definiti
 
 - **Faugus** — game launcher (with `lsfg-vk` / `umu-run` path integration)
 - **OpenLinkHub** — Corsair peripherals control (upstream binary release)
+- **epic-games-launcher** — official native Epic Games Launcher (Preview), from Epic's AppImage wrapped with `appimageTools.wrapType2` (python3 + gnutls for GE-Proton). Its self-updater is disabled (read-only store) and `pkgs/epic-games-launcher/source.json` is bumped automatically every 3 hours by `update-epic-games-launcher.yml`
 - **scxctl.nix** — sched-ext (scx) scheduler control tool, built with a recent stable rustc
 - **scx** — scheduler suite taken from `nixpkgs` `staging-next`
 
@@ -59,7 +60,7 @@ cachix use roudix
 
 ## Installing the packages
 
-The flake exposes `scxctl`, `scx`, `faugus` and `openlinkhub` as `roudix-caches.packages.<system>.<name>`. `scxctl` is how it's consumed in Roudix's own `flake.nix` for the scheduler switcher; the others can either be taken from the flake outputs or pulled in with `callPackage` from the `pkgs/` folder.
+The flake exposes `scxctl`, `scx`, `faugus`, `openlinkhub` and `epic-games-launcher` as `roudix-caches.packages.<system>.<name>`. `scxctl` is how it's consumed in Roudix's own `flake.nix` for the scheduler switcher; the others can either be taken from the flake outputs or pulled in with `callPackage` from the `pkgs/` folder.
 
 ### 1. Add it as a flake input
 

@@ -26,6 +26,7 @@
         scxctl        = pkgs.callPackage ./pkgs/scxctl.nix { inherit rustPlatform; };
         faugus        = pkgs.callPackage ./pkgs/faugus/default.nix {};
         openlinkhub   = pkgs.callPackage ./pkgs/openlinkhub/default.nix {};
+        epic-games-launcher = pkgs.callPackage ./pkgs/epic-games-launcher/default.nix {};
         scx           = pkgs-scx.scx;
       };
     };

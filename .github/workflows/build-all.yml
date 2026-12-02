@@ -56,5 +56,6 @@ jobs:
             .#scxctl \
             .#faugus \
             .#openlinkhub \
+            .#epic-games-launcher \
             .#scx.full \
             --no-link --keep-going --print-build-logs
