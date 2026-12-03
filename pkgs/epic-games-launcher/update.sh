@@ -15,8 +15,12 @@ LATEST_LINK="https://launcher-public-service-prod06.ol.epicgames.com/launcher/ap
 
 url=$(curl -fsSIL -o /dev/null -w '%{url_effective}' "$LATEST_LINK")
 
+# Epic peut ajouter une query string (?launcherfilename=...) ou un fragment à
+# l'URL finale : on les retire avant de valider et d'épingler l'URL.
+url=${url%%[?#]*}
+
 case "$url" in
-  *"/Builds/EGLv2/"*"/Linux/EpicGamesLauncher-x86_64.AppImage") ;;
+  https://*"/Builds/EGLv2/"*"/Linux/EpicGamesLauncher-x86_64.AppImage") ;;
   *)
     echo "::error::URL inattendue après redirection : $url" >&2
     exit 1
