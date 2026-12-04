@@ -47,6 +47,11 @@ jobs:
         if: steps.update.outputs.changed == 'true'
         run: nix build .#epic-games-launcher --print-build-logs
 
+      # Une seule révision gardée sur Cachix : l'ancien AppImage est libéré.
+      - name: Pin on Cachix
+        if: steps.update.outputs.changed == 'true'
+        run: bash .github/scripts/pin-cachix.sh epic-games-launcher
+
       - name: Commit & push
         if: steps.update.outputs.changed == 'true'
         run: |

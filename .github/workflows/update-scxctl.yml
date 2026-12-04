@@ -120,6 +120,11 @@ jobs:
         run: |
           nix build .#scxctl --print-out-paths | cachix push roudix
 
+      # Une seule révision gardée sur Cachix (push explicite inclus dans le script).
+      - name: Pin on Cachix
+        if: steps.check.outputs.needed == 'true'
+        run: bash .github/scripts/pin-cachix.sh scxctl
+
       # ── 9. Commit ─────────────────────────────────────────────────────
       - name: Commit updated scxctl.nix
         if: steps.check.outputs.needed == 'true'

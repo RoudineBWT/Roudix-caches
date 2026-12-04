@@ -60,3 +60,6 @@ jobs:
       # les sorties et les pousse vers cache.cachix.org/roudix
       - name: Build faugus
         run: nix build .#faugus --print-build-logs
+
+      - name: Pin faugus on Cachix
+        run: bash .github/scripts/pin-cachix.sh faugus

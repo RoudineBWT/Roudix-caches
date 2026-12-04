@@ -59,3 +59,10 @@ jobs:
             .#epic-games-launcher \
             .#scx.full \
             --no-link --keep-going --print-build-logs
+
+      # Garde une seule révision par paquet sur Cachix (les anciennes versions
+      # deviennent éligibles à la GC). Seulement si tout a été construit.
+      - name: Pin on Cachix
+        run: |
+          bash .github/scripts/pin-cachix.sh \
+            scxctl faugus openlinkhub epic-games-launcher scx.full
