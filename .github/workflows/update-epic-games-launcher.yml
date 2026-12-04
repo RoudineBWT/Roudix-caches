@@ -39,7 +39,7 @@ jobs:
       # calcule le hash et réécrit pkgs/epic-games-launcher/source.json.
       - name: Check for a new AppImage
         id: update
-        run: ./pkgs/epic-games-launcher/update.sh
+        run: bash ./pkgs/epic-games-launcher/update.sh
 
       # On build AVANT de commiter : si le build casse, rien
       # n'est poussé et le job est rouge. cachix-action pousse la sortie.
@@ -54,5 +54,10 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add pkgs/epic-games-launcher/source.json
           git commit -m "epic-games-launcher: ${{ steps.update.outputs.previous }} → ${{ steps.update.outputs.version }}"
+          # Le build peut modifier d'autres fichiers suivis (ex. flake.lock) ;
+          # on les affiche puis on les jette, car seul source.json doit partir,
+          # et « git pull --rebase » refuse de tourner avec un arbre sale.
+          git status --short
+          git restore --worktree --staged .
           git pull --rebase origin main
           git push origin HEAD:main
