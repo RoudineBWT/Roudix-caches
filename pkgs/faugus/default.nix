@@ -53,13 +53,13 @@ in
 
 python3Packages.buildPythonApplication rec {
   pname = "faugus-launcher";
-  version = "2.6.1";
+  version = "2.6.3";
 
   src = fetchFromGitHub {
     owner = "Faugus";
     repo = "faugus-launcher";
     rev = version;
-    hash = "sha256-1a43XJwGZ3BAdtVbtE3abNBMa3wttkBfUiSC1g3H+nk=";
+    hash = "sha256-HUuEpjq8r+4aZGqc0uHyssJKNldLBJLNr5/p749Tivg=";
   };
 
   pyproject = false;
