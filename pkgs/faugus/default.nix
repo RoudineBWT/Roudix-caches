@@ -3,6 +3,8 @@
   fetchFromGitHub,
   # build
   coreutils,
+  gettext,
+  glib-networking,
   gobject-introspection,
   gtk4,
   hicolor-icon-theme,
@@ -14,10 +16,16 @@
   ninja,
   pkg-config,
   python3Packages,
+  webkitgtk_6_0,
   wrapGAppsHook4,
   xdg-utils,
   # runtime
   umu-launcher,
+  # Epic / GOG : faugus télécharge normalement ces binaires dans ~/.local/share,
+  # mais les binaires PyInstaller de Heroic ne tournent pas sur NixOS (loader).
+  # On utilise donc ceux de nixpkgs (ce sont ceux que heroic embarque aussi).
+  legendary-gl,
+  gogdl,
   # optionnel : lsfg-vk pour le frame generation (Lossless Scaling)
   # mettre à null si tu ne l'as pas dans ton flake
   lsfg-vk ? null,
@@ -66,6 +74,7 @@ python3Packages.buildPythonApplication rec {
   doCheck = false;
 
   nativeBuildInputs = [
+    gettext # msgfmt, appelé par languages/compile-translations.sh à l'install
     gobject-introspection
     makeWrapper
     meson
@@ -75,10 +84,12 @@ python3Packages.buildPythonApplication rec {
   ];
 
   buildInputs = [
+    glib-networking # TLS pour la WebView (connexion Epic/GOG en https)
     gtk4
     hicolor-icon-theme
     libadwaita
     libmanette
+    webkitgtk_6_0 # gi.require_version("WebKit", "6.0") dans launcher.py
   ];
 
   propagatedBuildInputs = pythonDeps;
@@ -90,6 +101,16 @@ python3Packages.buildPythonApplication rec {
     # Le refactor 2.x centralise les paths UMU dans path_manager.py.
     substituteInPlace faugus/path_manager.py \
       --replace-fail "UMU_RUN = PathManager.user_data('faugus-launcher/umu-run')" "UMU_RUN = '${lib.getExe umu-launcher}'"
+
+    # legendary / gogdl : chemins du store au lieu de ~/.local/share/faugus-launcher/
+    substituteInPlace faugus/path_manager.py \
+      --replace-fail "LEGENDARY = PathManager.user_data('faugus-launcher/legendary')" "LEGENDARY = '${lib.getExe legendary-gl}'" \
+      --replace-fail "GOGDL = PathManager.user_data('faugus-launcher/gogdl')" "GOGDL = '${lib.getExe gogdl}'"
+
+    # Plus de téléchargement/mise à jour des binaires legendary et gogdl
+    substituteInPlace faugus/components.py \
+      --replace-fail "    version = get_latest_tag(LEGENDARY_VERSION_API)" "    return" \
+      --replace-fail "    version = get_latest_tag(GOGDL_VERSION_API)" "    return"
 
     ${lsfgSubstitutions}
   '';
