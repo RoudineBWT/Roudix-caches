@@ -2,8 +2,8 @@
 
 let
   # ── Ces deux valeurs sont mises à jour automatiquement par le GitHub Action ──
-  version = "0.9.7";
-  sha256  = "sha256-TJuW2kScMUmiMrj4dTgpmoUBf9O4hb39qrm4LFbeZrM=";
+  version = "0.9.8";
+  sha256  = "sha256-g9SsDTt+yXaNmrj/6yUBWDoQ0lGCsaQPRGenyG83YEc=";
   # ─────────────────────────────────────────────────────────────────────────────
 
   setupScript = pkgs.writeShellScript "openlinkhub-setup" ''
