@@ -4,9 +4,13 @@
     nixpkgs-scx.url  = "github:nixos/nixpkgs/staging-next";
     rust-overlay.url = "github:oxalica/rust-overlay";
     rust-overlay.inputs.nixpkgs.follows = "nixpkgs";
+    # OpenBattlenet : épinglé sur un tag de release, bumpé par update-openbnet.yml
+    openbnet.url = "github:GloriousEggroll/openbnet/v0.1.0";
+    openbnet.inputs.nixpkgs.follows = "nixpkgs";
+    openbnet.inputs.rust-overlay.follows = "rust-overlay";
   };
 
-  outputs = { nixpkgs, nixpkgs-scx, rust-overlay, ... }:
+  outputs = { nixpkgs, nixpkgs-scx, rust-overlay, openbnet, ... }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
@@ -28,6 +32,8 @@
         openlinkhub   = pkgs.callPackage ./pkgs/openlinkhub/default.nix {};
         epic-games-launcher = pkgs.callPackage ./pkgs/epic-games-launcher/default.nix {};
         scx           = pkgs-scx.scx;
+        # Flake upstream, sans WPE WebKit (openbnet-full prend des heures à builder)
+        openbnet      = openbnet.packages.${system}.openbnet;
       };
     };
 }

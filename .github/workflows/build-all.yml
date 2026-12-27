@@ -57,6 +57,7 @@ jobs:
             .#faugus \
             .#openlinkhub \
             .#epic-games-launcher \
+            .#openbnet \
             .#scx.full \
             --no-link --keep-going --print-build-logs
 
@@ -65,4 +66,4 @@ jobs:
       - name: Pin on Cachix
         run: |
           bash .github/scripts/pin-cachix.sh \
-            scxctl faugus openlinkhub epic-games-launcher scx.full
+            scxctl faugus openlinkhub epic-games-launcher openbnet scx.full
