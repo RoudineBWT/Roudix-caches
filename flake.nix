@@ -5,7 +5,7 @@
     rust-overlay.url = "github:oxalica/rust-overlay";
     rust-overlay.inputs.nixpkgs.follows = "nixpkgs";
     # OpenBattlenet : épinglé sur un tag de release, bumpé par update-openbnet.yml
-    openbnet.url = "github:GloriousEggroll/openbnet/v0.1.0";
+    openbnet.url = "github:GloriousEggroll/openbnet/v0.1.1";
     openbnet.inputs.nixpkgs.follows = "nixpkgs";
     openbnet.inputs.rust-overlay.follows = "rust-overlay";
   };

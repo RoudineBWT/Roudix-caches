@@ -42,16 +42,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1798257683,
-        "narHash": "sha256-mu+wh5fb5bFitHqXNKtS/uQahAe1KczzGnsvbDP4X7k=",
+        "lastModified": 1798439285,
+        "narHash": "sha256-MB7902WBoQXdCrh5mB8rA25L/LF6xm03hpyigH56Iu0=",
         "owner": "GloriousEggroll",
         "repo": "openbnet",
-        "rev": "80afbb161e1f268b0e72d0295a619259aece1c8f",
+        "rev": "65c311f3693e97bcec3c3a1796a32c408a246c7b",
         "type": "github"
       },
       "original": {
         "owner": "GloriousEggroll",
-        "ref": "v0.1.0",
+        "ref": "v0.1.1",
         "repo": "openbnet",
         "type": "github"
       }
